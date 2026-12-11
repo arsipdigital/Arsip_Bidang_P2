@@ -1060,7 +1060,7 @@
                                 <div x-show="!fileData.name && !form.archive.link" class="flex flex-col items-center justify-center pt-5 pb-6">
                                     <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2 group-hover:text-indigo-500 transition-colors"></i>
                                     <p class="mb-1 text-sm text-gray-500"><span class="font-semibold">Klik untuk upload</span> atau drag & drop</p>
-                                    <p class="text-xs text-gray-400">PDF, DOCX, XLSX, JPG, PNG (Max 10MB)</p>
+                                    <p class="text-xs text-gray-400">PDF, DOCX, XLSX, JPG, PNG (Max 50MB)</p>
                                 </div>
 
                                 <div x-show="fileData.name" class="flex flex-col items-center justify-center pt-5 pb-6 text-indigo-600">
@@ -1732,8 +1732,8 @@
                 const file = event.target.files[0];
                 if (!file) return;
 
-                if (file.size > 10 * 1024 * 1024) {
-                    Swal.fire({ title: 'File Terlalu Besar', text: 'Maksimal ukuran file adalah 10MB', icon: 'warning', heightAuto: false });
+                if (file.size > 50 * 1024 * 1024) {
+                    Swal.fire({ title: 'File Terlalu Besar', text: 'Maksimal ukuran file adalah 50MB', icon: 'warning', heightAuto: false });
                     event.target.value = '';
                     return;
                 }
